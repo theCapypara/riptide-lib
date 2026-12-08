@@ -21,10 +21,10 @@ jobs:
       - name: Note version
         run: |
           echo "PACKAGE_VERSION=$(tomlq '.project.version' pyproject.toml -r)" >> $GITHUB_ENV
-      - name: Set up Python 3.14
+      - name: Set up Python 3.15
         uses: actions/setup-python@v7
         with:
-          python-version: 3.14
+          python-version: 3.15
       - name: Build wheels
         run: |
           python3 -m pip install --upgrade pip build
@@ -44,10 +44,10 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: wheels
-      - name: Set up Python 3.14
+      - name: Set up Python 3.15
         uses: actions/setup-python@v7
         with:
-          python-version: 3.14
+          python-version: 3.15
       - name: Upgrade pip
         run: |
           python -m pip install --upgrade pip
