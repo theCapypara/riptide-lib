@@ -2,8 +2,9 @@ import json
 import os
 import sys
 import unittest
+from collections.abc import Sequence
 from contextlib import contextmanager
-from typing import Literal, Sequence
+from typing import Literal
 from unittest.mock import MagicMock
 
 from riptide.config.document.command import Command
@@ -24,7 +25,7 @@ FIXTURE_BASE_PATH = "hook_manager" + os.sep
 
 
 def loaded_hook(
-    key: str, events: list[str], image: str, command: str, defined_in: Literal["default"] | Literal["project"]
+    key: str, events: list[str], image: str, command: str, defined_in: Literal["default", "project"]
 ) -> LoadedHookConfiguration:
     command_obj = Command.from_dict({"command": command, "image": image})
     command_obj.freeze()
@@ -2172,7 +2173,7 @@ class HookManagerTestCase(unittest.TestCase):
         result_per_event = sorted(result_per_event, key=lambda k: HookEvent.key_for(k["event"]))
         try:
             self.assertEqual(expected_per_event, result_per_event)
-        except AssertionError as err:
+        except AssertionError:
             for x in expected_per_event:
                 x["event"] = HookEvent.key_for(x["event"])
             for x in result_per_event:
@@ -2183,7 +2184,7 @@ class HookManagerTestCase(unittest.TestCase):
             with open("/tmp/riptide_actual.json", "w") as f:
                 json.dump(result_per_event, f, indent=2)
 
-            raise err
+            raise
 
     def assertApplHooksEq(
         self, expected: list[LoadedHookConfiguration], actual: Sequence[tuple[bool, str, Hook | AbstractPlugin]]

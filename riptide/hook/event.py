@@ -1,7 +1,10 @@
+# ruff: noqa: W291, W293
+
 from __future__ import annotations
 
+from collections.abc import Sequence
 from enum import Enum
-from typing import Any, Sequence, TypeAlias, TypeGuard
+from typing import Any, TypeAlias, TypeGuard
 
 CUSTOM_HOOK_EVENT_PREFIX = "custom-"
 

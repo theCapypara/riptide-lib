@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, overload
-
 from importlib.metadata import entry_points
+from typing import TYPE_CHECKING, overload
 
 from riptide.db.driver.abstract import AbstractDbDriver
 

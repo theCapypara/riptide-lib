@@ -7,6 +7,7 @@ from abc import ABC
 from typing import TYPE_CHECKING
 
 from configcrunch import variable_helper
+
 from riptide.config.document import RiptideDocument
 from riptide.config.files import CONTAINER_HOME_PATH
 from riptide.engine.abstract import RIPTIDE_HOST_HOSTNAME

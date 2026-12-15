@@ -1,3 +1,4 @@
+# ruff: noqa: ARG001
 """Cross-platform version of pty"""
 
 import platform
@@ -100,7 +101,7 @@ else:
                 tc = struct.pack("HHHH", 0, 0, 0, 0)
                 tc = fcntl.ioctl(pty.STDIN_FILENO, termios.TIOCGWINSZ, tc)
                 fcntl.ioctl(master_fd, termios.TIOCSWINSZ, tc)
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
 
         def _handle_int(signum, frame):
@@ -109,7 +110,7 @@ else:
         # In parts taken from pexpect (ISC LICENSE, see https://github.com/pexpect/pexpect/blob/master/LICENSE)
         def _copy():
             while child_is_running:
-                r, w, e = select_ignore_interrupts([master_fd, pty.STDIN_FILENO], [], [])
+                r, _w, _e = select_ignore_interrupts([master_fd, pty.STDIN_FILENO], [], [])
                 if master_fd in r:
                     try:
                         data = _read(master_fd)

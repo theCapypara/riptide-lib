@@ -1,10 +1,6 @@
 from importlib.metadata import entry_points
-from typing import TYPE_CHECKING
 
 from riptide.plugin.abstract import AbstractPlugin
-
-if TYPE_CHECKING:
-    pass
 
 PLUGIN_ENTRYPOINT_KEY = "riptide.plugin"
 loaded_plugins: None | dict[str, AbstractPlugin] = None
@@ -26,6 +22,6 @@ def load_plugins() -> dict[str, AbstractPlugin]:
 
         for name, plugin in plugins.items():
             if not isinstance(plugin, AbstractPlugin):
-                raise ValueError(f"The Riptide plugin {name} does not correctly implement AbstractPlugin.")
+                raise TypeError(f"The Riptide plugin {name} does not correctly implement AbstractPlugin.")
         loaded_plugins = plugins
     return loaded_plugins

@@ -2,13 +2,13 @@ import os
 from pathlib import PurePosixPath
 
 from riptide.lib.cross_platform import cpuser
-from riptide.tests.integration.project_loader import load, ProjectLoadResult
+from riptide.tests.integration.project_loader import ProjectLoadResult, load
 from riptide.tests.integration.testcase_engine import EngineTest
 
 
 class PerfDontSyncUnimportantSrcTest(EngineTest):
     def test_dont_sync_unimportant_src(self):
-        pass  # XXX: PyCharm has a problem with docstrings in tests with subtests
+        pass  # XXX: PyCharm has a problem with docstrings in tests with subtests  # noqa: PIE790
         """
         Tests, that changes made in the container to paths marked as unimportant are not visible on the host
         system, but all other are, if the performance option for that is set.
@@ -20,7 +20,7 @@ class PerfDontSyncUnimportantSrcTest(EngineTest):
                 self._common(loaded, False)
 
     def test_dont_sync_unimportant_src_feature_disabled(self):
-        pass  # XXX: PyCharm has a problem with docstrings in tests with subtests
+        pass  # XXX: PyCharm has a problem with docstrings in tests with subtests  # noqa: PIE790
         """
         Tests that the unimportant paths are normally visible on the host when the feature is disabled.
         """

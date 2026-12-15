@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 from configcrunch import YamlConfigDocument
-from riptide.config.document import DocumentClass, RiptideDocument
 from schema import Schema
+
+from riptide.config.document import DocumentClass, RiptideDocument
 
 
 class YamlConfigDocumentStub(RiptideDocument):

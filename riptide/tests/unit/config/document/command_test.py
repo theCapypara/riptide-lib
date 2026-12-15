@@ -1,8 +1,11 @@
+# ruff: noqa: ARG001, ARG002
 import os
 import unittest
 from collections import OrderedDict
 from unittest import mock
 from unittest.mock import MagicMock, Mock
+
+from schema import SchemaError
 
 import riptide.config.document.command as module
 from riptide.config.document import DocumentClass
@@ -11,7 +14,6 @@ from riptide.tests.configcrunch_test_utils import YamlConfigDocumentStub
 from riptide.tests.helpers import get_fixture_path
 from riptide.tests.stubs import ProjectStub, process_config_stub
 from riptide.tests.unit.config.service.volumes_test import STUB_PAV__KEY, STUB_PAV__VAL
-from schema import SchemaError
 
 FIXTURE_BASE_PATH = "command" + os.sep
 
@@ -144,20 +146,18 @@ class CommandTestCase(unittest.TestCase):
         cmd = self.fix_with_volumes
         # Dict order is not checked here, because it can be arbitrary for config_from_roles. Order
         # is checked in the other collect_volume tests.
-        expected = dict(
-            {
-                # Source code also has to be mounted in:
-                ProjectStub.SRC_FOLDER: {"bind": CONTAINER_SRC_PATH, "mode": "rw"},
-                # process_additional_volumes has to be called
-                STUB_PAV__KEY: STUB_PAV__VAL,
-                # config_from_roles :
-                "config1~/FROM_1~serviceRoleA1~False": {"bind": "/TO_1", "mode": "STUB"},
-                "config2~/FROM_2~serviceRoleA1~False": {"bind": "/TO_2", "mode": "STUB"},
-                "config2~/FROM_2~serviceRoleA2B1~False": {"bind": "/TO_2", "mode": "STUB"},
-                "config3~/FROM_3~serviceRoleA2B1~True": {"bind": "/TO_3", "mode": "STUB"},
-                "config3~/FROM_3~serviceRoleB2~True": {"bind": "/TO_3", "mode": "STUB"},
-            }
-        )
+        expected = {
+            # Source code also has to be mounted in:
+            ProjectStub.SRC_FOLDER: {"bind": CONTAINER_SRC_PATH, "mode": "rw"},
+            # process_additional_volumes has to be called
+            STUB_PAV__KEY: STUB_PAV__VAL,
+            # config_from_roles :
+            "config1~/FROM_1~serviceRoleA1~False": {"bind": "/TO_1", "mode": "STUB"},
+            "config2~/FROM_2~serviceRoleA1~False": {"bind": "/TO_2", "mode": "STUB"},
+            "config2~/FROM_2~serviceRoleA2B1~False": {"bind": "/TO_2", "mode": "STUB"},
+            "config3~/FROM_3~serviceRoleA2B1~True": {"bind": "/TO_3", "mode": "STUB"},
+            "config3~/FROM_3~serviceRoleB2~True": {"bind": "/TO_3", "mode": "STUB"},
+        }
 
         # Config entries
         config1 = {"to": "/TO_1", "from": "/FROM_1"}
@@ -304,7 +304,7 @@ class CommandTestCase(unittest.TestCase):
             DocumentClass.App, {"commands": {"hello_world": hello_world_command, "our_test": cmd}}
         )
         # Make the mocked command's resolve_alias return itself.
-        setattr(hello_world_command, "resolve_alias", MagicMock(return_value=hello_world_command))
+        hello_world_command.resolve_alias = MagicMock(return_value=hello_world_command)
         cmd.freeze()
         cmd.parent_doc.freeze()
         # Assert that we get the hello world command

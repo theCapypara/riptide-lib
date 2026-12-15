@@ -20,7 +20,7 @@ class NamedVolumeDbEnvImpl(AbstractDbEnvImpl):
         """Lists the names of all available database environments."""
         prefix = self.named_volume_prefix_for(self.env)
         assert self.env.engine is not None
-        list = [nv[len(prefix) :] for nv in self.env.engine.list_named_volumes() if nv.startswith(prefix)]
+        list = [nv[len(prefix) :] for nv in self.env.engine.list_named_volumes() if nv.startswith(prefix)]  # noqa: A001
         # if the list is empty, still add default.
         if len(list) < 1:
             return ["default"]

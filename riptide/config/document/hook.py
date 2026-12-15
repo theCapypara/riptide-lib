@@ -1,15 +1,17 @@
 from __future__ import annotations
 
 import shlex
+from collections.abc import Mapping, Sequence
 from pathlib import PurePosixPath
-from typing import TYPE_CHECKING, Mapping, Sequence
+from typing import TYPE_CHECKING
 
 from configcrunch import DocReference, YamlConfigDocument
+from schema import Optional, Or, Schema
+
 from riptide.config.document import DocumentClass, RiptideDocument
 from riptide.config.document.command import Command
 from riptide.config.files import CONTAINER_SRC_PATH
 from riptide.hook.event import AnyHookEvent, HookEvent
-from schema import Optional, Or, Schema
 
 if TYPE_CHECKING:
     from riptide.config.document.app import App
@@ -23,7 +25,7 @@ class Hook(RiptideDocument):
     A hook. Hooks are executed when certain events occur and behave the same as
     :class:`riptide.config.document.command.Command`.
 
-    Events that trigger hooks are defined in :class:`riptide.hook.HookEvent`. Additionally, user-defined
+    Events that trigger hooks are defined in :class:`riptide.hook.event.HookEvent`. Additionally, user-defined
     custom events can be defined by prefixing an event name with ``custom-``.
 
     Hooks can either run a command from a normal Command definition (including referencing commands from
@@ -84,7 +86,7 @@ class Hook(RiptideDocument):
                 1. Command definition
 
                     run: Command
-                        A :class:`~riptide.config.document.service.Command` object.
+                        A :class:`~riptide.config.document.command.Command` object.
 
                     Riptide will trigger this command like Riptide executes any Command under any other circumstance.
 
@@ -97,9 +99,9 @@ class Hook(RiptideDocument):
                         Additional arguments to pass to the command. These are passed before event arguments
                         (see ``pass_event_arguments``).
 
-                    When using the "command from app" form, Riptide will execute the command defined in the app like normal
-                    and optionally pass the list of arguments to it. They will be passed as-is as if they were typed on the
-                    command line by bash, and parsed as such.
+                    When using the "command from app" form, Riptide will execute the command defined in the app like
+                    normal and optionally pass the list of arguments to it. They will be passed as-is as if they were
+                    typed on the command line by bash, and parsed as such.
 
                     This form is not allowed for hooks which are globally defined. Trying to use
                     such a hook in the :class:`riptide.config.document.config.Config` will result in Riptide refusing

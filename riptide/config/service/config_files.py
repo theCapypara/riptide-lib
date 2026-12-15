@@ -63,9 +63,9 @@ def process_config(
                 processed_file = service.process_vars_for(stream.read(), [read_file_partial])
             except UnicodeDecodeError as ex:
                 raise ValueError(
-                    f"Configuration file {config['$source']}, specified by {config['from']} in service {service['$name']} "
-                    f"is not a valid UTF-8 encoded text files. `config' files must be valid UTF-8 encoded text files. "
-                    f"For other files consider using `additional_volumes`."
+                    f"Configuration file {config['$source']}, specified by {config['from']} in service "
+                    f"{service['$name']} is not a valid UTF-8 encoded text files. `config' files must be valid UTF-8 "
+                    f"encoded text files. For other files consider using `additional_volumes`."
                 ) from ex
 
         if is_in_source_path:
@@ -74,13 +74,15 @@ def process_config(
                 with open(notice_file, "w") as f:
                     f.writelines(
                         [
-                            f"The file {os.path.basename(target_file)} was created by Riptide. Do not modify it.\n"
-                            f"It will automatically be re-generated if you restart the project.\n"
-                            f"Please add this file and {os.path.basename(target_file)} to the ignore file of your VCS.\n\n"
-                            f"The {os.path.basename(target_file)} is based on a template file, which you can find here:\n"
-                            f"   {config['$source']}\n\n"
-                            f"Please have a look at the documentation if you want to use a different template file (Schema for "
-                            f'Services, entry "config").'
+                            f"The file {os.path.basename(target_file)} was created by Riptide. Do not modify it.\n",
+                            "It will automatically be re-generated if you restart the project.\n",
+                            f"Please add this file and {os.path.basename(target_file)} to the ignore file of your "
+                            f"VCS.\n\n",
+                            f"The {os.path.basename(target_file)} is based on a template file, which you can find "
+                            f"here:\n",
+                            f"   {config['$source']}\n\n",
+                            "Please have a look at the documentation if you want to use a different template file "
+                            '(Schema for Services, entry "config").',
                         ]
                     )
 

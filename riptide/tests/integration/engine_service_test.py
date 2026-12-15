@@ -11,6 +11,7 @@ from unittest import mock
 from unittest.mock import Mock
 
 import requests
+
 from riptide.config.files import CONTAINER_SRC_PATH
 from riptide.lib.cross_platform import cpuser
 from riptide.tests.integration.project_loader import load
@@ -354,7 +355,7 @@ class EngineServiceTest(EngineTest):
                 self.assertTrue(write_check, "The volume has to be ACTUALLY writable by user; files must be creatable.")
 
                 # Assert permissions ro
-                user, group, mode, write_check = loaded.engine_tester.get_permissions_at(
+                _user, _group, _mode, write_check = loaded.engine_tester.get_permissions_at(
                     "/in_volume_path_ro", loaded.engine, project, service, as_user=cpuser.getuid()
                 )
 

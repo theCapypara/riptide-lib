@@ -29,7 +29,6 @@ class AbstractEngineTester(abc.ABC):
     @abc.abstractmethod
     def assert_running(self, engine_obj, project, services):
         """Check that the services are actually running"""
-        pass
 
     @abc.abstractmethod
     def assert_not_running(self, engine_obj, project, services):
@@ -64,7 +63,7 @@ class AbstractEngineTester(abc.ABC):
         """
 
     @abc.abstractmethod
-    def assert_file_exists(self, file, engine, project, service, type="both"):
+    def assert_file_exists(self, file, engine, project, service, type="both"):  # noqa: A002
         """
         Assert that a file or directory at the given path exists
         :type type: str file, dirctory or both

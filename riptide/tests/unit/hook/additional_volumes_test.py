@@ -10,7 +10,7 @@ from riptide.tests.stubs import ProjectStub
 
 class HookAdditionalVolumesTestCase(unittest.TestCase):
     @mock.patch("os.path.abspath", side_effect=lambda path: "//" + path)
-    def test_apply_hook_mounts(self, abspath_mock: mock.MagicMock):
+    def test_apply_hook_mounts(self, abspath_mock: mock.MagicMock):  # noqa: ARG002
         input_config_no_project = YamlConfigDocumentStub.make(DocumentClass.Config, {})
         input_config_with_project = YamlConfigDocumentStub.make(DocumentClass.Config, {})
         input_config_with_project.internal_set("project", ProjectStub.make_project({"src": "SRC"}))
