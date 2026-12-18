@@ -12,9 +12,9 @@ from riptide.db.impl.data_directory import DataDirectoryDbEnvImpl
 from riptide.db.impl.named_volume import NamedVolumeDbEnvImpl
 
 if TYPE_CHECKING:
-    from riptide.engine.abstract import AbstractEngine
     from riptide.config.document.project import Project
     from riptide.config.document.service import Service
+    from riptide.engine.abstract import AbstractEngine
 
 CONFIG_DBENV = "env"
 CONFIG_DBENV__DEFAULT = "default"
@@ -57,7 +57,8 @@ class DbEnvironments:
     @staticmethod
     def get_volume_configuration_for_driver(container_bind_path: str, service: Service):
         """
-        Returns the volume configuration (collect_volumes format) for use by a DB driver, to collect service volume for data.
+        Returns the volume configuration (collect_volumes format) for use by a DB driver, to collect service volume
+        for data.
         """
         instance = DbEnvironments(service.get_project(), None)
         host_path = DataDirectoryDbEnvImpl.path_for_db_data(instance)

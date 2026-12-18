@@ -1,6 +1,6 @@
 import os
-
 import unittest
+
 from schema import SchemaError
 
 import riptide.config.document.config as module

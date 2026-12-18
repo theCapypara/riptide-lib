@@ -8,6 +8,8 @@ from typing import TYPE_CHECKING
 
 from configcrunch import ConfigcrunchError, variable_helper
 from dotenv import dotenv_values
+from schema import Optional, Or, Schema
+
 from riptide.config.document import DocumentClass
 from riptide.config.document.common_service_command import (
     ContainerDefinitionYamlConfigDocument,
@@ -28,7 +30,6 @@ from riptide.config.service.ports import get_additional_port
 from riptide.config.service.volumes import process_additional_volumes
 from riptide.db.driver import db_driver_for_service
 from riptide.lib.cross_platform import cppath
-from schema import Optional, Or, Schema
 
 DOMAIN_PROJECT_SERVICE_SEP = "--"
 
@@ -102,9 +103,10 @@ class Service(ContainerDefinitionYamlConfigDocument):
 
             If it is a map:
                 A list of commands that this service supports. Keys are the "command group", values the commands to run.
-                Each service must have a command defined for the "default" command group. You can speficy a command group
-                to use when using `riptide start`. Default is the "default" command group, this one is also used by the
-                Riptide Proxy autostart feature. For more information on this see the `--cmd` flag of `riptide start`.
+                Each service must have a command defined for the "default" command group. You can speficy a command
+                group to use when using `riptide start`. Default is the "default" command group, this one is also used
+                by the Riptide Proxy autostart feature. For more information on this see the `--cmd` flag of
+                `riptide start`.
 
                 Example::
 
@@ -129,12 +131,12 @@ class Service(ContainerDefinitionYamlConfigDocument):
                 Whether or not to log the stderr stream of the container's main command. Default: false
             [paths]
                 {key}: str
-                    Additional text files to mount into the logging directory. Keys are filename's on host (without .log)
-                    and values are the paths inside the containers.
+                    Additional text files to mount into the logging directory. Keys are filename's on host
+                    (without .log) and values are the paths inside the containers.
             [commands]
                 {key}: str
-                    Additional commands to start inside the container. Their stdout and stderr will be logged to the file
-                    specified by the key.
+                    Additional commands to start inside the container. Their stdout and stderr will be logged to the
+                    file specified by the key.
 
         [pre_start]: List[str]
             List of commands to run, before the container starts. They are run sequentially.
@@ -416,9 +418,10 @@ class Service(ContainerDefinitionYamlConfigDocument):
 
         if "run_as_root" in data:
             warnings.warn(
-                "Deprecated key run_as_root = %r in a service found. Please replace with run_as_current_user = %r."
-                % (data["run_as_root"], not data["run_as_root"]),
+                f"Deprecated key run_as_root = {data['run_as_root']!r} in a service found. "
+                f"Please replace with run_as_current_user = {not data['run_as_root']!r}.",
                 RiptideDeprecationWarning,
+                stacklevel=1,
             )
             data["run_as_current_user"] = not data["run_as_root"]
         if "run_as_current_user" not in data:
@@ -456,7 +459,7 @@ class Service(ContainerDefinitionYamlConfigDocument):
             self._db_driver = db_driver_for_service.get(data, self)
             if self._db_driver:
                 # Collect additional ports for the db driver
-                my_original_ports = data["additional_ports"] if "additional_ports" in data else {}
+                my_original_ports = data.get("additional_ports", {})
                 db_ports = self._db_driver.collect_additional_ports()
                 data["additional_ports"] = db_ports.copy()
                 data["additional_ports"].update(my_original_ports)
@@ -497,7 +500,7 @@ class Service(ContainerDefinitionYamlConfigDocument):
                         f"Configuration file '{config['from']}' in service at '{p}' does not exist or is not a file. "
                         f"This probably happens because one of your services has an invalid setting for the 'config' "
                         f"entries. Based on how the configuration was merged, the following places were searched: "
-                        f"{str(folders_to_search)}"
+                        f"{folders_to_search!s}"
                     )
         return data
 
@@ -620,7 +623,7 @@ class Service(ContainerDefinitionYamlConfigDocument):
                     logging_host_path = get_logging_path_for(self, name)
                     volumes[logging_host_path] = {"bind": path, "mode": "rw"}
             if "commands" in self["logging"]:
-                for name in self["logging"]["commands"].keys():
+                for name in self["logging"]["commands"]:
                     logging_host_path = get_logging_path_for(self, name)
                     logging_command_stdout = get_command_logging_container_path(name)
                     volumes[logging_host_path] = {"bind": logging_command_stdout, "mode": "rw"}
@@ -628,7 +631,7 @@ class Service(ContainerDefinitionYamlConfigDocument):
         # db driver
         if self._db_driver:
             db_driver_volumes = self._db_driver.collect_volumes()
-            for vol in db_driver_volumes.keys():
+            for vol in db_driver_volumes:
                 # Create db driver volumes as directories if they don't exist yet
                 os.makedirs(vol, exist_ok=True)
             volumes.update(db_driver_volumes)
@@ -807,10 +810,10 @@ class Service(ContainerDefinitionYamlConfigDocument):
         assert config is not None
         if "main" in self.internal_get("roles"):
             return {
-                subdomain: f"{subdomain}.{self.get_project().internal_get('name')}.{config.internal_get('proxy')['url']}"
+                subdomain: f"{subdomain}.{self.get_project().internal_get('name')}.{config.internal_get('proxy')['url']}"  # noqa: E501
                 for subdomain in self.internal_get("additional_subdomains")
             }
         return {
-            subdomain: f"{subdomain}.{self.get_project().internal_get('name')}{DOMAIN_PROJECT_SERVICE_SEP}{self.internal_get('$name')}.{config.internal_get('proxy')['url']}"
+            subdomain: f"{subdomain}.{self.get_project().internal_get('name')}{DOMAIN_PROJECT_SERVICE_SEP}{self.internal_get('$name')}.{config.internal_get('proxy')['url']}"  # noqa: E501
             for subdomain in self.internal_get("additional_subdomains")
         }

@@ -23,7 +23,7 @@ class DataDirectoryDbEnvImpl(AbstractDbEnvImpl):
         from riptide.db.environments import CONFIG_DBENV__DEFAULT
 
         assert self.env.db_service is not None
-        dir = os.path.join(self.env.db_service.volume_path(), "env")
+        dir = os.path.join(self.env.db_service.volume_path(), "env")  # noqa: A001
         if not os.path.exists(dir):
             return [CONFIG_DBENV__DEFAULT]
 

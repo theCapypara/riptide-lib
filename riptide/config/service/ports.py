@@ -25,16 +25,17 @@ Format of ports.json::
 
 import json
 import os
-import psutil
 import socket
 from typing import TYPE_CHECKING
+
+import psutil
 
 from riptide.config.files import riptide_ports_config_file
 from riptide.lib.dict_merge import dict_merge
 
 if TYPE_CHECKING:
-    from riptide.config.document.service import Service
     from riptide.config.document.project import Project
+    from riptide.config.document.service import Service
 
 
 def _is_open(current_port: int, list_reserved_ports: dict):
@@ -42,7 +43,7 @@ def _is_open(current_port: int, list_reserved_ports: dict):
     Check if a port is either reserved by riptide,
     open or reserved by antoher program (TCP only)
     """
-    if str(current_port) in list_reserved_ports.keys():
+    if str(current_port) in list_reserved_ports:
         return False
     try:
         ports = [con.laddr.port for con in psutil.net_connections()]  # type: ignore

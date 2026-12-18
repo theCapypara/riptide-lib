@@ -4,9 +4,11 @@ Functions to load the system configuration and/or projects.
 
 import json
 import os
+import sys
 from collections import OrderedDict
 
 from configcrunch import load_multiple_yml
+
 from riptide.config import repositories
 from riptide.config.document.config import Config
 from riptide.config.document.project import Project
@@ -137,7 +139,7 @@ def load_config_by_project_name(name: str) -> "Config":
         raise FileNotFoundError("Project was not found.")
     system_config = load_config(projects[name])  # may raise FileNotFound
     if "project" not in system_config:
-        raise Exception("Unknown error.")
+        raise Exception("Unknown error.")  # noqa: TRY002
     return system_config
 
 
@@ -176,9 +178,11 @@ def write_project(project: "Project", rename=False):
             if not rename:
                 raise FileExistsError(
                     f"The Riptide project named {project.internal_get('name')} is already located at "
-                    f"{projects[project.internal_get('name')]} but your current project file is at {project.internal_get('$path')}.\n"
-                    f'Each project name can only be mapped to one path. If you want to "rename" {project.internal_get("name")} to use '
-                    f"this new path, pass the --rename flag, otherwise rename the project in the riptide.yml file.\n"
+                    f"{projects[project.internal_get('name')]} but your current project file is at "
+                    f"{project.internal_get('$path')}.\n"
+                    f'Each project name can only be mapped to one path. If you want to "rename" '
+                    f"{project.internal_get('name')} to use this new path, pass the --rename flag, otherwise rename "
+                    f"the project in the riptide.yml file.\n"
                     f"If you want to edit these mappings manually, have a look at the file {riptide_projects_file()}."
                 )
     if changed:
@@ -188,7 +192,7 @@ def write_project(project: "Project", rename=False):
     if rename:
         print("Project reference renamed.")
         print(f"{project.internal_get('name')} -> {projects[project.internal_get('name')]}")
-        exit(0)
+        sys.exit(0)
 
 
 def remove_project(project_name: str):

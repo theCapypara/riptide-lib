@@ -21,9 +21,8 @@ def process_additional_volumes(volumes: list[dict], project_folder: str):
     out = OrderedDict()
     for vol in volumes:
         # Skip volumes that are not marked for this platform (if host_system is defined as a filter)
-        if "host_system" in vol:
-            if vol["host_system"] != platform.system():
-                continue
+        if "host_system" in vol and vol["host_system"] != platform.system():
+            continue
         # ~ paths
         if vol["host"][0] == "~":
             vol["host"] = os.path.expanduser("~") + vol["host"][1:]
@@ -35,7 +34,7 @@ def process_additional_volumes(volumes: list[dict], project_folder: str):
         if not PurePosixPath(vol["container"]).is_absolute():
             vol["container"] = str(PurePosixPath(CONTAINER_SRC_PATH).joinpath(vol["container"]))
 
-        mode = vol["mode"] if "mode" in vol else "rw"
+        mode = vol.get("mode", "rw")
         out[vol["host"]] = {"bind": vol["container"], "mode": mode}
 
         # Create additional volumes as defined type, if not exist
@@ -70,7 +69,8 @@ def process_additional_volumes(volumes: list[dict], project_folder: str):
             # because named volumes can not be files.
             if vol_type == VOLUME_TYPE_FILE or not stat_is_dir:
                 raise NotADirectoryError(
-                    f"The `volume_name` option can only be used for directory paths. `{vol['host']}` is not a directory."
+                    f"The `volume_name` option can only be used for directory paths. `{vol['host']}` is not a "
+                    f"directory."
                 )
             out[vol["host"]]["name"] = vol["volume_name"]
     return out

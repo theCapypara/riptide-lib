@@ -86,7 +86,7 @@ class EngineTest(unittest.TestCase):
     async def _stop_async_test(self, engine, project, services, engine_tester):
         """Stop a project with the given services and run all assertions on it"""
         failures = []
-        async for service_name, status, finished in engine.stop_project(project, services):
+        async for _service_name, status, finished in engine.stop_project(project, services):
             # We are only interested in failed starts, we collect them and throw them together as errors
             if status and finished:
                 failures.append(str(status))

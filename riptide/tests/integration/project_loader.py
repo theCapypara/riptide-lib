@@ -1,19 +1,21 @@
+# ruff: noqa: B023
+# We should fix that but right now the context managers are immediately consumed, so nothing breaks.
 """Loads projects for integration tests"""
 
 import inspect
 import os
 import shutil
-from contextlib import contextmanager
-from tempfile import TemporaryDirectory
-from typing import NamedTuple, ContextManager
 from collections.abc import Generator, Iterator
+from contextlib import AbstractContextManager, contextmanager
+from tempfile import TemporaryDirectory
+from typing import NamedTuple
 from unittest import mock
 
 from riptide.config.document.config import Config
 from riptide.config.document.project import Project
 from riptide.config.loader import load_config
 from riptide.engine.abstract import AbstractEngine
-from riptide.tests.helpers import get_fixture_paths, get_fixture_path
+from riptide.tests.helpers import get_fixture_path, get_fixture_paths
 from riptide.tests.integration.engine.engine_loader import load_engines
 from riptide.tests.integration.engine.tester_for_engine import AbstractEngineTester
 
@@ -33,12 +35,13 @@ class ProjectLoadResult(NamedTuple):
 
 def load(
     testsuite, project_file_names: list[str], srcs: list[str], config_file_name="valid.yml"
-) -> Generator[ContextManager[ProjectLoadResult], None, None]:
+) -> Generator[AbstractContextManager[ProjectLoadResult], None, None]:
     """
     Generator that returns context managers
 
-    Loads the project files with the given names (no path, just names in tests/fixtures/project) for each engine, for each entry in srcs,
-    sets the project name to (name of the calling method or name)--(project_file_names)--(current engine)--(current src)
+    Loads the project files with the given names (no path, just names in tests/fixtures/project) for each engine, for
+    each entry in srcs, sets the project name to
+    (name of the calling method or name)--(project_file_names)--(current engine)--(current src)
     sets the src to each entry in srcs
     creates a system config for each engine and places the project in it
 
@@ -65,59 +68,61 @@ def load(
             for src in srcs:
                 for project_name in project_file_names:
                     # Create temporary config directory
-                    with TemporaryDirectory() as config_directory:
-                        with mock.patch("riptide.config.files.user_config_dir", return_value=config_directory):
-                            # Copy system config file
+                    with (
+                        TemporaryDirectory() as config_directory,
+                        mock.patch("riptide.config.files.user_config_dir", return_value=config_directory),
+                    ):
+                        # Copy system config file
+                        shutil.copy2(
+                            get_fixture_path("config" + os.sep + config_file_name),
+                            os.path.join(config_directory, "config.yml"),
+                        )
+                        # Create temporary project directory
+                        with TemporaryDirectory() as project_directory:
+                            # Copy project file
                             shutil.copy2(
-                                get_fixture_path("config" + os.sep + config_file_name),
-                                os.path.join(config_directory, "config.yml"),
+                                get_fixture_path("project" + os.sep + project_name),
+                                os.path.join(project_directory, "riptide.yml"),
                             )
-                            # Create temporary project directory
-                            with TemporaryDirectory() as project_directory:
-                                # Copy project file
-                                shutil.copy2(
-                                    get_fixture_path("project" + os.sep + project_name),
-                                    os.path.join(project_directory, "riptide.yml"),
-                                )
 
-                                name = caller_name + "--" + project_name + "--" + engine_name + "--" + src
+                            name = caller_name + "--" + project_name + "--" + engine_name + "--" + src
 
-                                @contextmanager
-                                def ctx_manager() -> Iterator[ProjectLoadResult]:
-                                    # replace dots with _, PyCharm seems to have parsing issues with .
-                                    with testsuite.subTest(
-                                        project=project_name.replace(".", "_"),
-                                        src=src.replace(".", "_"),
-                                        engine=engine_name,
-                                    ):
-                                        old_dir = os.getcwd()
-                                        try:
-                                            os.chdir(project_directory)
-                                            # LOAD
-                                            system_config = load_config()
-                                            # Sanity assertions / first function checks
-                                            assert isinstance(system_config, Config)
-                                            assert "project" in system_config
-                                            assert isinstance(system_config["project"], Project)
-                                            # set engine name
-                                            system_config["engine"] = engine_name
-                                            # set project src
-                                            system_config["project"]["src"] = src
-                                            # set project name
-                                            system_config["project"]["name"] = name
+                            @contextmanager
+                            def ctx_manager() -> Iterator[ProjectLoadResult]:
+                                # replace dots with _, PyCharm seems to have parsing issues with .
+                                with testsuite.subTest(
+                                    project=project_name.replace(".", "_"),
+                                    src=src.replace(".", "_"),
+                                    engine=engine_name,
+                                ):
+                                    old_dir = os.getcwd()
+                                    try:
+                                        os.chdir(project_directory)
+                                        # LOAD
+                                        system_config = load_config()
+                                        # Sanity assertions / first function checks
+                                        assert isinstance(system_config, Config)
+                                        assert "project" in system_config
+                                        assert isinstance(system_config["project"], Project)
+                                        # set engine name
+                                        system_config["engine"] = engine_name
+                                        # set project src
+                                        system_config["project"]["src"] = src
+                                        # set project name
+                                        system_config["project"]["name"] = name
 
-                                            yield ProjectLoadResult(
-                                                project_file_name=project_name,
-                                                config=system_config,
-                                                src=src,
-                                                engine_name=engine_name,
-                                                engine=engine,
-                                                engine_tester=engine_tester,
-                                                temp_dir=project_directory,
-                                                temp_system_dir=config_directory,
-                                            )
-                                        finally:
-                                            os.chdir(old_dir)
-                                            engine_tester.reset(engine)
+                                        yield ProjectLoadResult(
+                                            project_file_name=project_name,
+                                            config=system_config,
+                                            src=src,
+                                            engine_name=engine_name,
+                                            engine=engine,
+                                            engine_tester=engine_tester,
+                                            temp_dir=project_directory,
+                                            temp_system_dir=config_directory,
+                                        )
+                                    finally:
+                                        os.chdir(old_dir)
+                                        engine_tester.reset(engine)
 
-                                yield ctx_manager()
+                            yield ctx_manager()

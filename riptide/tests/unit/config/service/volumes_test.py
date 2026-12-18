@@ -1,3 +1,4 @@
+# ruff: noqa: A001
 import os
 import unittest
 from collections import OrderedDict

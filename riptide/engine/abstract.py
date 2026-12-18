@@ -56,7 +56,6 @@ class AbstractEngine(ABC):
 
         :return: MultiResultQueue[StartResult]
         """
-        pass
 
     @abstractmethod
     def stop_project(self, project: Project, services: list[str]) -> MultiResultQueue[StartStopResultStep]:
@@ -67,7 +66,6 @@ class AbstractEngine(ABC):
         :param services: Names of the services to stop
         :return: MultiResultQueue[StopResult]
         """
-        pass
 
     @abstractmethod
     def status(self, project: Project) -> dict[str, bool]:
@@ -77,7 +75,6 @@ class AbstractEngine(ABC):
         :param project: 'Project'
         :return: Dict[str, bool]
         """
-        pass
 
     @abstractmethod
     def service_status(self, project: Project, service_name: str) -> bool:
@@ -88,7 +85,6 @@ class AbstractEngine(ABC):
         :param service_name: str
         :return: bool
         """
-        pass
 
     @abstractmethod
     def container_name_for(self, project: Project, service_name: str) -> str:
@@ -99,7 +95,6 @@ class AbstractEngine(ABC):
         :param service_name: str
         :return: bool
         """
-        pass
 
     @abstractmethod
     def address_for(self, project: Project, service_name: str) -> tuple[str, int] | None:
@@ -110,7 +105,6 @@ class AbstractEngine(ABC):
         :param service_name: str
         :return: Tuple[str, int]
         """
-        pass
 
     @abstractmethod
     def cmd(
@@ -137,7 +131,8 @@ class AbstractEngine(ABC):
 
         The engine must regard the performance settings in the system configuration (project.parent().performance).
 
-        :param command: The command must have a parent app (or hook with parent app) and that parent app must have a project
+        :param command: The command must have a parent app (or hook with parent app) and that parent app must have a
+                        project
         :param working_directory: Run the command inside the given (container) working directory.
                                   If not given, command is run in the container working directory corresponding to the
                                   current host working directory.
@@ -224,7 +219,6 @@ class AbstractEngine(ABC):
         :param service_name: str
         :return:
         """
-        pass
 
     @abstractmethod
     def exec_custom(self, project: Project, service_name: str, command: str, cols=None, lines=None, root=False) -> None:
@@ -242,10 +236,9 @@ class AbstractEngine(ABC):
         :param service_name: str
         :return:
         """
-        pass
 
     @abstractmethod
-    def pull_images(self, project: Project, line_reset="\n", update_func=lambda msg: None) -> None:
+    def pull_images(self, project: Project, line_reset="\n", update_func=lambda msg: None) -> None:  # noqa: ARG005
         """
         Pull new versions of images for commands and services described in project.
 
@@ -269,7 +262,6 @@ class AbstractEngine(ABC):
 
                                 Done.
         """
-        pass
 
     def path_rm(self, path, project: Project):
         """
@@ -314,7 +306,6 @@ class AbstractEngine(ABC):
         :param key: Optimization key, as found in the Config schema's "performance" entry.
         :param platform: windows/darwin/linux or something else (return value of platform.system() in lower case).
         """
-        pass
 
     @abstractmethod
     def list_named_volumes(self) -> list[str]:
@@ -328,7 +319,6 @@ class AbstractEngine(ABC):
 
         Named volumes refers to the Docker concept. For other engines it refers to something equivalent.
         """
-        pass
 
     @abstractmethod
     def delete_named_volume(self, name: str) -> None:
@@ -340,7 +330,6 @@ class AbstractEngine(ABC):
 
         Named volumes refers to the Docker concept. For other engines it refers to something equivalent.
         """
-        pass
 
     @abstractmethod
     def exists_named_volume(self, name: str) -> bool:
@@ -351,7 +340,6 @@ class AbstractEngine(ABC):
 
         Named volumes refers to the Docker concept. For other engines it refers to something equivalent.
         """
-        pass
 
     @abstractmethod
     def copy_named_volume(self, from_name: str, target_name: str) -> None:
@@ -364,7 +352,6 @@ class AbstractEngine(ABC):
 
         :raises: FileExistsError: If 'target_name' already exists.
         """
-        pass
 
     @abstractmethod
     def create_named_volume(self, name: str) -> None:
@@ -377,7 +364,6 @@ class AbstractEngine(ABC):
 
         :raises: FileExistsError: If 'name' already exists.
         """
-        pass
 
     @abstractmethod
     def get_service_or_command_image_labels(self, obj: Service | Command) -> dict[str, str] | None:
@@ -385,4 +371,3 @@ class AbstractEngine(ABC):
         Returns the labels for the images assigned to the provided service or object as a dict.
         Returns None if the service or command does not have an image or the image was not pulled yet.
         """
-        pass

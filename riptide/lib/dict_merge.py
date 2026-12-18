@@ -6,8 +6,8 @@ def dict_merge(target: dict, source: dict):
     :param source: source dict
     :return: None
     """
-    for key in source.keys():
-        if key in target and isinstance(target[key], dict) and isinstance(source[key], dict):
-            dict_merge(target[key], source[key])
+    for key, source_val in source.items():
+        if key in target and isinstance(target[key], dict) and isinstance(source_val, dict):
+            dict_merge(target[key], source_val)
         else:
-            target[key] = source[key]
+            target[key] = source_val

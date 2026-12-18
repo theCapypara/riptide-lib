@@ -3,10 +3,11 @@ import unittest
 from unittest import mock
 from unittest.mock import Mock
 
-import riptide.config.document.project as module
 from configcrunch import YamlConfigDocument
-from riptide.tests.helpers import get_fixture_path
 from schema import SchemaError
+
+import riptide.config.document.project as module
+from riptide.tests.helpers import get_fixture_path
 
 FIXTURE_BASE_PATH = "project" + os.sep
 

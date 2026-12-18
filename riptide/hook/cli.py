@@ -49,7 +49,7 @@ class DefaultHookCliDisplay(HookCliDisplay):
     def hook_execution_begin(self, event_key: str, name: str):
         print("Riptide Hooks: Running " + event_key + " Hook: " + name + "...")
 
-    def hook_execution_end(self, event_key: str, name: str, success: bool | Literal["warn"]):
+    def hook_execution_end(self, event_key: str, name: str, success: bool | Literal["warn"]):  # noqa: ARG002
         if success == "warn":
             print("Riptide Warning: Hook failed. Continuing...")
         elif not success:

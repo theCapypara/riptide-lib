@@ -12,7 +12,7 @@ class _WithYcdMock:
     def __enter__(self):
         self.mock.__enter__()
 
-    def __exit__(self, type, value, traceback):
+    def __exit__(self, type, value, traceback):  # noqa: A002
         self.mock.__exit__(type, value, traceback)
 
 
@@ -24,11 +24,11 @@ class _DbDriverMock:
     def __enter__(self):
         return self.mocked_get.__enter__(), self.mocked_driver
 
-    def __exit__(self, type, value, traceback):
+    def __exit__(self, type, value, traceback):  # noqa: A002
         self.mocked_get.__exit__(type, value, traceback)
 
 
-def _ycd_set_doc(self, document, **kwargs):
+def _ycd_set_doc(self, document, **kwargs):  # noqa: ARG001
     self.doc = document
 
 

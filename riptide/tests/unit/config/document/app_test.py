@@ -2,10 +2,11 @@ import os
 import unittest
 from unittest import mock
 
+from schema import SchemaError
+
 import riptide.config.document.app as module
 from riptide.tests.configcrunch_test_utils import YamlConfigDocumentStub
 from riptide.tests.helpers import get_fixture_path
-from schema import SchemaError
 
 FIXTURE_BASE_PATH = "app" + os.sep
 

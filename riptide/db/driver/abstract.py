@@ -27,22 +27,18 @@ class AbstractDbDriver(ABC):
         Validate custom constraints the services must met to use this driver.
         May return true or throw DbValidationError.
         """
-        pass
 
     @abstractmethod
     def importt(self, engine: AbstractEngine, absolute_path_to_import_object):
         """Import a directory/file into the database."""
-        pass
 
     @abstractmethod
     def export(self, engine: AbstractEngine, absolute_path_to_export_target):
         """Export a directory/file representing the database data from the database. Must be importable with importt."""
-        pass
 
     @abstractmethod
     def collect_volumes(self):
         """Return volumes to add for services with this db driver. For format :see: Service.collect_volumes"""
-        pass
 
     @abstractmethod
     def collect_additional_ports(self):
@@ -50,7 +46,6 @@ class AbstractDbDriver(ABC):
         Return additional port mappings to add for services with this db driver.
         Format is the same has Service Documents 'additional_ports' object. See schema of Service.
         """
-        pass
 
     @abstractmethod
     def collect_environment(self):
@@ -58,7 +53,6 @@ class AbstractDbDriver(ABC):
         Return environment variables to pass to service containers
         For format :see: Service.collect_environment
         """
-        pass
 
     @abstractmethod
     def ask_for_import_file(self) -> str:
@@ -75,4 +69,3 @@ class AbstractDbDriver(ABC):
 
         Returned dict is a map of descriptions.
         """
-        pass

@@ -2,11 +2,11 @@
 
 import os
 import shutil
-
-from git import Repo, InvalidGitRepositoryError, NoSuchPathError, CommandError
 from typing import TYPE_CHECKING
 
-from riptide.config.files import riptide_local_repositories_path, remove_all_special_chars
+from git import CommandError, InvalidGitRepositoryError, NoSuchPathError, Repo
+
+from riptide.config.files import remove_all_special_chars, riptide_local_repositories_path
 from riptide.util import get_riptide_version
 
 if TYPE_CHECKING:

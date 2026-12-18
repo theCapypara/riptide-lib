@@ -4,9 +4,10 @@ import os
 from typing import TYPE_CHECKING
 
 from configcrunch import DocReference, variable_helper
+from schema import Optional, Schema
+
 from riptide.config.document import DocumentClass, RiptideDocument
 from riptide.config.document.app import App
-from schema import Optional, Schema
 
 HEADER = "project"
 

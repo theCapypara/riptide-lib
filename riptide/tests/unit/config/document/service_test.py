@@ -1,11 +1,14 @@
+# ruff: noqa: ARG001, ARG002, ARG005
 import os
 import unittest
 from collections import OrderedDict
 from unittest import mock
 from unittest.mock import MagicMock, Mock, call
 
-import riptide.config.document.service as module
 from configcrunch import ConfigcrunchError
+from schema import SchemaError
+
+import riptide.config.document.service as module
 from riptide.config import loader as LOADER_MODULE
 from riptide.config.document import DocumentClass
 from riptide.config.files import CONTAINER_HOME_PATH, CONTAINER_SRC_PATH
@@ -14,7 +17,6 @@ from riptide.tests.configcrunch_test_utils import YamlConfigDocumentStub
 from riptide.tests.helpers import get_fixture_path, patch_mock_db_driver
 from riptide.tests.stubs import ProjectStub, process_config_stub
 from riptide.tests.unit.config.service.volumes_test import STUB_PAV__KEY, STUB_PAV__VAL
-from schema import SchemaError
 
 FIXTURE_BASE_PATH = "service" + os.sep
 
