@@ -3,11 +3,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from configcrunch import DocReference, YamlConfigDocument, variable_helper
+from schema import Optional, Schema
+
 from riptide.config.document import DocumentClass, RiptideDocument
 from riptide.config.document.command import Command
 from riptide.config.document.hook import Hook
 from riptide.config.document.service import Service
-from schema import Optional, Schema
 
 if TYPE_CHECKING:
     from riptide.config.document.project import Project

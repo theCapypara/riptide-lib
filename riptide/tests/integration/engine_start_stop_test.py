@@ -1,6 +1,5 @@
 import os
 
-
 from riptide.engine import loader as riptide_engine_loader
 from riptide.tests.integration.project_loader import load
 from riptide.tests.integration.testcase_engine import EngineTest
@@ -22,7 +21,7 @@ class EngineStartStopTest(EngineTest):
                 )
 
     def test_start_stop(self):
-        pass  # XXX: PyCharm has a problem with docstrings in tests with subtests
+        pass  # XXX: PyCharm has a problem with docstrings in tests with subtests  # noqa: PIE790
         """Full start/stop check for all different scenarios"""
         for project_ctx in load(
             self, ["integration_all.yml", "integration_no_command.yml", "integration_no_service.yml"], [".", "src"]
@@ -41,7 +40,7 @@ class EngineStartStopTest(EngineTest):
                 self.run_stop_test(loaded.engine, project, services, loaded.engine_tester)
 
     def test_start_stop_subset(self):
-        pass  # XXX: PyCharm has a problem with docstrings in tests with subtests
+        pass  # XXX: PyCharm has a problem with docstrings in tests with subtests  # noqa: PIE790
         """Start some services, stop some again, assert that the rest is still running and then stop the rest."""
         for project_ctx in load(self, ["integration_all.yml"], ["."]):
             with project_ctx as loaded:
@@ -70,7 +69,7 @@ class EngineStartStopTest(EngineTest):
                 self.run_stop_test(loaded.engine, project, services_to_start_end, loaded.engine_tester)
 
     def test_simple_result(self):
-        pass  # XXX: PyCharm has a problem with docstrings in tests with subtests
+        pass  # XXX: PyCharm has a problem with docstrings in tests with subtests  # noqa: PIE790
         """Starts only the simple test service and checks it's http response"""
         for project_ctx in load(self, ["integration_all.yml"], ["."]):
             with project_ctx as loaded:

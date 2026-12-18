@@ -16,17 +16,17 @@ def convert_in_service_to_normal(app: App, command_name: str) -> Command:
     service = app["services"][old_cmd.get_service(app)]
 
     env: dict[str, str] = {}
-    env.update(service["environment"] if "environment" in service else {})
-    env.update(old_cmd["environment"] if "environment" in old_cmd else {})
+    env.update(service["environment"] if "environment" in service else {})  # noqa: SIM401
+    env.update(old_cmd["environment"] if "environment" in old_cmd else {})  # noqa: SIM401
     new_cmd = Command.from_dict(
         {
             "$name": command_name,
             "image": service["image"],
             "command": old_cmd["command"],
-            "additional_volumes": service["additional_volumes"] if "additional_volumes" in service else {},
+            "additional_volumes": service["additional_volumes"] if "additional_volumes" in service else {},  # noqa: SIM401
             "environment": env,
             "config_from_roles": [old_cmd["in_service_with_role"]],
-            "use_host_network": old_cmd["use_host_network"] if "use_host_network" in old_cmd else False,
+            "use_host_network": old_cmd["use_host_network"] if "use_host_network" in old_cmd else False,  # noqa: SIM401
         }
     )
     new_cmd.parent_doc = app

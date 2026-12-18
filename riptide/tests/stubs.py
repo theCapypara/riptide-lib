@@ -30,5 +30,5 @@ class ProjectStub(YamlConfigDocumentStub):
 
 def process_config_stub(volumes, config_name, config, service, bind_path, regenerate=True):
     # TODO: Unit test for riptide.config.service.config_files.process_config!
-    service_name = service["__UNIT_TEST_NAME"] if "__UNIT_TEST_NAME" in service else ""
+    service_name = service["__UNIT_TEST_NAME"] if "__UNIT_TEST_NAME" in service else ""  # noqa: SIM401
     volumes[f"{config_name}~{config['from']}~{service_name}~{regenerate}"] = {"bind": bind_path, "mode": "STUB"}

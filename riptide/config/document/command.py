@@ -8,6 +8,8 @@ from typing import TYPE_CHECKING, cast
 
 from configcrunch import variable_helper
 from dotenv import dotenv_values
+from schema import Optional, Or, Schema
+
 from riptide.config.document import DocumentClass
 from riptide.config.document.common_service_command import (
     ContainerDefinitionYamlConfigDocument,
@@ -16,7 +18,6 @@ from riptide.config.files import CONTAINER_SRC_PATH, get_project_meta_folder
 from riptide.config.service.config_files import process_config
 from riptide.config.service.volumes import process_additional_volumes
 from riptide.lib.cross_platform import cppath
-from schema import Optional, Or, Schema
 
 if TYPE_CHECKING:
     from riptide.config.document.app import App
@@ -420,7 +421,7 @@ class Command(ContainerDefinitionYamlConfigDocument):
 
         if "services" not in app:
             raise ValueError(
-                f"Command {(self['$name'] if '$name' in self else '???')} can not run in service with role "
+                f"Command {(self['$name'] if '$name' in self else '???')} can not run in service with role "  # noqa: SIM401
                 f"{self.doc[KEY_IDENTIFIER_IN_SERVICE_COMMAND]}: "
                 f"The app has no services."
             )
@@ -430,7 +431,7 @@ class Command(ContainerDefinitionYamlConfigDocument):
                 return service_name
 
         raise ValueError(
-            f"Command {(self['$name'] if '$name' in self else '???')} can not run in service with role "
+            f"Command {(self['$name'] if '$name' in self else '???')} can not run in service with role "  # noqa: SIM401
             f"{self.doc[KEY_IDENTIFIER_IN_SERVICE_COMMAND]}: "
             f"No service with this role found in the app."
         )

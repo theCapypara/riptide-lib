@@ -19,7 +19,7 @@ class StartCtx:
             for service in self.project["app"]["services"].values():
                 service.before_start()
 
-    def __exit__(self, type, value, traceback):
+    def __exit__(self, type, value, traceback):  # noqa: A002
         # Write the ports.json required for additional_ports
         PortsConfig.write()
 

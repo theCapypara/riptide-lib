@@ -5,12 +5,13 @@ from typing import TYPE_CHECKING, Any
 
 import yaml
 from configcrunch import DocReference, variable_helper
+from schema import Optional, Or, Schema
+
 from riptide.config.document import DocumentClass, RiptideDocument
 from riptide.config.document.hook import Hook
 from riptide.config.document.project import Project
 from riptide.config.files import riptide_config_dir, riptide_main_config_file
 from riptide.plugin.loader import load_plugins
-from schema import Optional, Or, Schema
 
 if TYPE_CHECKING:
     from riptide.engine.abstract import AbstractEngine
@@ -181,9 +182,8 @@ class Config(RiptideDocument):
         Initialise the optional hooks dict.
         """
         ret_val = super().validate()
-        if ret_val:
-            if not self.internal_contains("hooks"):
-                self.internal_set("hooks", {})
+        if ret_val and not self.internal_contains("hooks"):
+            self.internal_set("hooks", {})
         return ret_val
 
     def error_str(self) -> str:

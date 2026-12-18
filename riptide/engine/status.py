@@ -20,7 +20,7 @@ class StatusResult(NamedTuple):
     additional_ports: list[AdditionalPortsEntry]  # if service has additional ports
 
 
-def status_for(project: Project, engine: AbstractEngine, system_config: Config) -> dict[str, StatusResult]:
+def status_for(project: Project, engine: AbstractEngine, system_config: Config) -> dict[str, StatusResult]:  # noqa: ARG001
     """
     Returns the status for a given project's services, including if they are running and
     all their additional ports.

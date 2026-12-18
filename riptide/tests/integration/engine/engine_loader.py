@@ -1,5 +1,4 @@
 from collections.abc import Generator
-
 from importlib.metadata import entry_points
 
 from riptide.engine.abstract import AbstractEngine
@@ -26,11 +25,12 @@ def load_engines() -> Generator[tuple[str, AbstractEngine, AbstractEngineTester]
             continue
         if not issubclass(engine_testers[engine_entry_point.name], AbstractEngineTester):
             print(
-                f"WARNING: Engine tester for {engine_entry_point.name} was not instance of AbstractEngineTester. Was not tested."
+                f"WARNING: Engine tester for {engine_entry_point.name} was not instance of AbstractEngineTester. "
+                f"Was not tested."
             )
             continue
         engine = engine_entry_point.load()
         if not issubclass(engine, AbstractEngine):
-            raise AssertionError(f"An engine must be an instance of AbstractEngine. {engine_entry_point.name} was not.")
+            raise AssertionError(f"An engine must be an instance of AbstractEngine. {engine_entry_point.name} was not.")  # noqa: TRY004
 
         yield (engine_entry_point.name, engine(), engine_testers[engine_entry_point.name]())

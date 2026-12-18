@@ -1,7 +1,10 @@
+# ruff: noqa: ARG002
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING, Any, Sequence
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, Any
 
 from riptide.engine.abstract import AbstractEngine
 from riptide.hook.event import AnyHookEvent

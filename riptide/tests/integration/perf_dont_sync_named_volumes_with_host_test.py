@@ -8,9 +8,9 @@ from riptide.tests.integration.testcase_engine import EngineTest
 
 class PerfDontSyncNamedVolumesWithHostTest(EngineTest):
     def test_dont_sync_named_volume(self):
-        pass  # XXX: PyCharm has a problem with docstrings in tests with subtests
+        pass  # XXX: PyCharm has a problem with docstrings in tests with subtests  # noqa: PIE790
         """
-        Tests, that if the performance setting is enabled named volumes are 
+        Tests, that if the performance setting is enabled named volumes are
         created and host mounts are not created
         """
         for project_ctx in load(

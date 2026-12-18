@@ -1,7 +1,5 @@
 import unittest
-
 from unittest import mock
-
 from unittest.mock import Mock
 
 from riptide.util import get_riptide_version
@@ -22,8 +20,7 @@ class UtilTestCase(unittest.TestCase):
             ("1.2.3-3", (1, 2, "3-3")),
             ("dev.dev.dev", ("dev", "dev", "dev")),
         ]
-        i = 0
-        for version, expected in versions:
+        for i, (version, expected) in enumerate(versions):
             with mock.patch("importlib.metadata.version") as gd_mock:
                 version_mock = Mock()
                 version_mock.version = version
@@ -32,4 +29,3 @@ class UtilTestCase(unittest.TestCase):
                 self.assertEqual(expected, get_riptide_version(), f"for entry {i:d}")
 
                 gd_mock.assert_called_with("riptide-lib")
-            i += 1

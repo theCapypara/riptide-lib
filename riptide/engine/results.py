@@ -18,8 +18,6 @@ class EndResultQueue(Exception):
     Marks the end of a ResultQueue.
     """
 
-    pass
-
 
 class ResultError(EndResultQueue):
     """
@@ -42,7 +40,7 @@ class ResultError(EndResultQueue):
 
     def __str__(self):
         if self.cause:
-            stri = f"{self.message} : {self.cause.__class__.__name__}: {str(self.cause)}"
+            stri = f"{self.message} : {self.cause.__class__.__name__}: {self.cause!s}"
         else:
             stri = self.message
         if self.details:
@@ -78,7 +76,7 @@ class ResultQueue(Generic[T]):
     Queue can be ended with an error (ResultError), which will be raised when reading over it.
     """
 
-    __opened_instances: list[Self] = []
+    __opened_instances: list[Self] = []  # noqa: RUF012
 
     poisoned = False
 
@@ -139,11 +137,9 @@ class ResultQueue(Generic[T]):
             top = await self.get()
         except EndResultQueue as end:
             if isinstance(end, ResultError):
-                raise end
-            raise StopAsyncIteration
+                raise
+            raise StopAsyncIteration  # noqa: B904
         return top
-
-    pass
 
 
 class MultiResultQueue(Generic[T]):
@@ -173,8 +169,8 @@ class MultiResultQueue(Generic[T]):
     def __init__(self, dict_of_queues: dict[ResultQueue, str]):
         """
         Creates the multi queue.
-        :param dict_of_queues: The parameter has to contain the result queues in a dict. Key is the queue and value a string
-                               identifier for this queue.
+        :param dict_of_queues: The parameter has to contain the result queues in a dict. Key is the queue and value
+                               a string identifier for this queue.
         """
         self.dict_of_queues = dict_of_queues
         self.ended = False
@@ -192,7 +188,7 @@ class MultiResultQueue(Generic[T]):
             # Empty MultiResultQueue. End immediately
             self.ended = True
 
-        for queue in self.dict_of_queues.keys():
+        for queue in self.dict_of_queues:
             task = asyncio.ensure_future(queue.get())
             self.pending_in_iteration[task] = queue
         return self

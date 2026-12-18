@@ -4,15 +4,11 @@ import itertools
 import json
 import os
 import stat
-import sys
+from collections.abc import Mapping, Sequence
 from time import sleep
 from typing import (
-    IO,
-    Any,
     Generic,
     Literal,
-    Mapping,
-    Sequence,
     TypeAlias,
     TypedDict,
     TypeVar,
@@ -38,7 +34,7 @@ GITHOOK_NEEDLE_RIPTIDE_HOOKS = "### RIPTIDE HOOK CONFIG BEGIN"
 T = TypeVar("T")
 
 
-class HookFlagConfiguration(Generic[T], TypedDict):
+class HookFlagConfiguration(TypedDict, Generic[T]):
     """Value of a hook/event configuration"""
 
     effective: T  # Current effective configuration value
@@ -51,7 +47,7 @@ class LoadedHookConfiguration(TypedDict):
 
     key: str
     hook: Hook
-    defined_in: Literal["default"] | Literal["project"]
+    defined_in: Literal["default", "project"]
 
 
 class ApplicableEventConfiguration(TypedDict):
@@ -136,10 +132,9 @@ class HookManager:
         already_collected = set()
         for hook in itertools.chain(global_hooks.values(), project_hooks.values()):
             for any_event in hook.events:
-                if HookEvent.is_custom(any_event):
-                    if any_event not in events and any_event not in already_collected:
-                        events.append(self._get_event_config(global_hooks, project_hooks, any_event))
-                        already_collected.add(any_event)
+                if HookEvent.is_custom(any_event) and any_event not in events and any_event not in already_collected:
+                    events.append(self._get_event_config(global_hooks, project_hooks, any_event))
+                    already_collected.add(any_event)
 
         global_enabled = self.global_hookconfig["all"]["enabled"]
         project_enabled = self.project_hookconfig["all"]["enabled"]
@@ -459,16 +454,3 @@ def merge_config(a: SingleEventConfiguration, b: SingleEventConfiguration) -> Si
     if b["wait_time"] is not None:
         a["wait_time"] = b["wait_time"]
     return a
-
-
-def basic_echo(
-    message: Any | None = None,
-    file: IO[Any] | None = None,
-    nl: bool = True,
-    err: bool = False,
-    color: bool | None = None,
-):
-    sep = "\n" if nl else ""
-    if file is None and err:
-        file = sys.stderr
-    print(message, file=file, sep=sep)
